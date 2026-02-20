@@ -1,0 +1,275 @@
+/* ============================================================
+   GLOBAL STYLES - Expensio Expense Tracker
+   ============================================================ */
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b27;
+  --bg-card: #1c2235;
+  --border-color: #252d42;
+  --accent: #4f8ef7;
+  --accent-soft: rgba(79, 142, 247, 0.12);
+  --accent-hover: #3a7bf0;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #5a6480;
+  --sidebar-width: 240px;
+  --font-main: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --transition: all 0.2s ease;
+}
+
+/* ── Reset ── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 99px;
+}
+
+/* ── Bootstrap Overrides ── */
+.btn {
+  font-family: var(--font-main);
+  font-weight: 600;
+  border-radius: var(--radius-md) !important;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.btn-primary:hover {
+  background-color: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(79, 142, 247, 0.35) !important;
+}
+
+.btn-outline-secondary {
+  color: var(--text-secondary) !important;
+  border-color: var(--border-color) !important;
+  background: transparent !important;
+}
+.btn-outline-secondary:hover {
+  background: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+}
+
+.btn-outline-danger {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+.btn-outline-danger:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-main);
+  border-radius: var(--radius-md) !important;
+  padding: 10px 14px;
+  transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--accent) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.15) !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.form-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.form-select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.modal-content {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-xl) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 20px 24px;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-color) !important;
+  padding: 16px 24px;
+}
+
+.modal-title {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.btn-close {
+  filter: invert(0.6) !important;
+}
+
+.nav-pills .nav-link {
+  color: var(--text-secondary);
+  border-radius: var(--radius-md) !important;
+  font-weight: 500;
+  padding: 10px 14px;
+  transition: var(--transition);
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+  background-color: rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+
+.badge {
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+  padding: 4px 10px !important;
+  border-radius: 99px !important;
+}
+
+.alert {
+  border-radius: var(--radius-md) !important;
+  font-size: 13px;
+}
+
+.table {
+  color: var(--text-primary) !important;
+}
+
+.table > :not(caption) > * > * {
+  background-color: transparent !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary);
+  padding: 14px 16px;
+}
+
+.table thead th {
+  color: var(--text-muted) !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.input-group-text {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-muted) !important;
+  border-radius: var(--radius-md) 0 0 var(--radius-md) !important;
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ── Utilities ── */
+.text-mono {
+  font-family: var(--font-mono);
+}
+
+.divider {
+  border-top: 1px solid var(--border-color);
+  margin: 16px 0;
+}
+
+/* ── Progress bar ── */
+.progress {
+  background-color: var(--border-color) !important;
+  border-radius: 99px !important;
+  height: 6px !important;
+}
+
+.progress-bar {
+  border-radius: 99px !important;
+  transition: width 0.6s ease !important;
+}
+
+/* input[type=date] calendar icon color */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    display: none !important;
+  }
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+  .mobile-navbar {
+    display: flex !important;
+  }
+}
